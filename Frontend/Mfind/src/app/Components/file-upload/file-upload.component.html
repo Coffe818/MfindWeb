@@ -1,0 +1,46 @@
+<!-- file-upload.component.html -->
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="upload-container" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+            <input type="file" id="fileInput" (change)="onFileSelected($event)" style="display: none;">
+            <label for="fileInput" class="upload-area d-flex flex-column align-items-center justify-content-center p-4 border border-dashed rounded cursor-pointer bg-body-tertiary">
+              <i class="bi bi-upload me-2"></i>
+              <p class="text-muted mb-0">Drag and drop files here or click to select files</p>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button class="btn btn-outline-info" (click)="clear()"><i
+          class="bi bi-eraser"></i> Clear
+        </button>
+      </div>
+
+      <div *ngIf="files.length > 0" class="card mt-3">
+        <div class="card-body">
+          <h5 class="card-title">Uploaded files:</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item" *ngFor="let file of files">- {{ file }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div *ngIf="sequences.length > 0" class="card mt-3">
+        <div class="card-body">
+          <h5 class="card-title">Sequence:</h5>
+          <div class="overflow-auto border rounded p-2" style="max-height: 200px;">
+            <div class="sequences-list">
+              <div *ngFor="let seq of sequences let i = index" class="sequence-item alert alert-secondary mb-2">
+                <strong>{{ i + 1 }}:</strong> {{ seq.name }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<button
+  style="z-index: 1000;"
+  class="btn btn-lg position-absolute top-0 end-0 m-3"
+  [class.btn-outline-light]="themeService.isDarkMode()"
+  [class.btn-outline-secondary]="!themeService.isDarkMode()"
+  (click)="themeService.toggleTheme()"
+>
+  <i [class]="themeService.isDarkMode() ? 'bi bi-sun' : 'bi bi-moon'"></i>
+</button>
+
+<router-outlet></router-outlet>

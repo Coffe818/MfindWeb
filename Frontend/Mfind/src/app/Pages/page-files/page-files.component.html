@@ -1,0 +1,4 @@
+<!-- page-files.component.html -->
+<app-navbar (toggleSidebar)="isSidebarOpen = !isSidebarOpen"></app-navbar>
+<app-sidebar [isSidebarOpen]="isSidebarOpen" (sidebarStateChange)="isSidebarOpen = $event"></app-sidebar>
+<app-file-upload></app-file-upload>

@@ -1,0 +1,23 @@
+<div class="table-responsive">
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th *ngFor="let microsatellite of microsatellites">{{ microsatellite }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let i of [].constructor(getMaxRows()); let rowIndex = index">
+        <td>{{ rowIndex + 1 }}</td>
+        <td *ngFor="let microsatellite of microsatellites">
+          <ng-container *ngIf="getSequenceResult(microsatellite, rowIndex) as hit">
+            <div><strong>Sequence:</strong> {{ hit.sequence_number }}</div>
+            <div><strong>Hits:</strong> {{ hit.hits }}</div>
+            <div><strong>Positions:</strong> {{ hit.positions.join(', ') }}</div>
+            <div><strong>Highest Position:</strong> {{ hit.largest_position }}</div>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
